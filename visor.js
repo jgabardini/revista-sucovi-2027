@@ -11,6 +11,12 @@
   total.textContent = "/ " + n;
   entrada.max = n;
 
+  const GRANDE = 600; // % de página al cuadrado: más que eso (~6 % del área) se muestra como botón
+  const etiqueta = (url) =>
+    /wa\.me|whatsapp/i.test(url) ? "WhatsApp ↗" :
+    /instagram/i.test(url) ? "Instagram ↗" :
+    /facebook/i.test(url) ? "Facebook ↗" :
+    /^mailto:/i.test(url) ? "Mail ↗" : "Ver más ↗";
   const nombre = (i) => "paginas/" + String(i + 1).padStart(3, "0") + ".webp";
 
   // Una hoja por página, con sus zonas de enlace.
@@ -26,11 +32,20 @@
     hoja.appendChild(img);
     for (const z of datos.enlaces[i] || []) {
       const a = document.createElement("a");
-      a.className = "zona";
-      a.style.left = z.x + "%";
-      a.style.top = z.y + "%";
-      a.style.width = z.w + "%";
-      a.style.height = z.h + "%";
+      if (z.url && z.w * z.h > GRANDE) {
+        // Un enlace que tapa todo un aviso no deja arrastrar la hoja (StPageFlip no gira si el
+        // gesto empieza sobre un enlace): va como botón chico en la esquina del aviso.
+        a.className = "zona-boton";
+        a.style.right = (100 - z.x - z.w) + "%";
+        a.style.bottom = (100 - z.y - z.h) + "%";
+        a.textContent = etiqueta(z.url);
+      } else {
+        a.className = "zona";
+        a.style.left = z.x + "%";
+        a.style.top = z.y + "%";
+        a.style.width = z.w + "%";
+        a.style.height = z.h + "%";
+      }
       if (z.url) {
         a.href = z.url;
         a.target = "_blank";
