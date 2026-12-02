@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revista SUCOVI 2027</title>
+  <meta property="og:title" content="Revista SUCOVI 2027">
+  <meta property="og:image" content="paginas/001.webp">
+  <link rel="icon" href="paginas/001.webp">
+  <link rel="stylesheet" href="visor.css">
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+  <div class="prueba">Versión de prueba: todavía no es la revista final</div>
+  <header class="barra">
+    <h1 class="barra-titulo">Revista SUCOVI 2027</h1>
+    <nav class="barra-acciones">
+      <button type="button" id="anterior" aria-label="Página anterior">‹</button>
+      <label class="barra-pagina">
+        <span class="sr">Ir a la página</span>
+        <input id="pagina" type="number" min="1" inputmode="numeric">
+        <span id="total"></span>
+      </label>
+      <button type="button" id="siguiente" aria-label="Página siguiente">›</button>
+      <button type="button" id="indice" title="Índice">Índice</button>
+      <a id="descargar" href="revista.pdf" download title="Descargar el PDF">PDF</a>
+      <button type="button" id="pantalla" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+    </nav>
+  </header>
+  <main class="escenario">
+    <div id="libro" class="libro" aria-live="polite"></div>
+    <p id="cargando" class="cargando">Cargando la revista…</p>
+  </main>
+  <noscript><p class="cargando">Para hojear la revista hace falta JavaScript. También podés <a href="revista.pdf">descargar el PDF</a>.</p></noscript>
+  <script src="page-flip.browser.js"></script>
+  <script src="visor.js"></script>
+</body>
+</html>
